@@ -1,0 +1,80 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tx [-9.900006,9.900006;256] {
+  fam[] xfl.triangular(2.299999,2.5,4.5,5.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+  mf5 fam[5];
+}
+
+type Torientacion [-179.999786,179.999786;256] {
+  fam[] xfl.triangular(85.411423,90.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  mf0 xfl.singleton(-0.4);
+  mf1 xfl.singleton(0.4);
+  mf2 xfl.singleton(0.4);
+  mf3 xfl.singleton(0.4);
+  mf4 xfl.singleton(-0.4);
+  mf5 xfl.singleton(0.4);
+  mf6 xfl.singleton(0.4);
+  mf7 xfl.singleton(0.4);
+  mf8 xfl.singleton(-0.4);
+  mf9 xfl.singleton(-0.4);
+  mf10 xfl.singleton(-0.4);
+  mf11 xfl.singleton(0.4);
+  mf12 xfl.singleton(-0.4);
+  mf13 xfl.singleton(-0.4);
+  mf14 xfl.singleton(0.4);
+  mf15 xfl.singleton(0.4);
+  mf16 xfl.singleton(-0.4);
+  mf17 xfl.singleton(-0.4);
+  mf18 xfl.singleton(-0.4);
+  mf19 xfl.singleton(0.4);
+  mf20 xfl.singleton(-0.4);
+  mf21 xfl.singleton(-0.4);
+  mf22 xfl.singleton(-0.4);
+  mf23 xfl.singleton(0.4);
+}
+
+rulebase global (Tx x, Torientacion orientacion : Tcurvatura curvatura) using global_opset {
+  if(x == mf0 & orientacion == mf0) -> curvatura = mf0;
+  if(x == mf0 & orientacion == mf1) -> curvatura = mf1;
+  if(x == mf0 & orientacion == mf2) -> curvatura = mf2;
+  if(x == mf0 & orientacion == mf3) -> curvatura = mf3;
+  if(x == mf1 & orientacion == mf0) -> curvatura = mf4;
+  if(x == mf1 & orientacion == mf1) -> curvatura = mf5;
+  if(x == mf1 & orientacion == mf2) -> curvatura = mf6;
+  if(x == mf1 & orientacion == mf3) -> curvatura = mf7;
+  if(x == mf2 & orientacion == mf0) -> curvatura = mf8;
+  if(x == mf2 & orientacion == mf1) -> curvatura = mf9;
+  if(x == mf2 & orientacion == mf2) -> curvatura = mf10;
+  if(x == mf2 & orientacion == mf3) -> curvatura = mf11;
+  if(x == mf3 & orientacion == mf0) -> curvatura = mf12;
+  if(x == mf3 & orientacion == mf1) -> curvatura = mf13;
+  if(x == mf3 & orientacion == mf2) -> curvatura = mf14;
+  if(x == mf3 & orientacion == mf3) -> curvatura = mf15;
+  if(x == mf4 & orientacion == mf0) -> curvatura = mf16;
+  if(x == mf4 & orientacion == mf1) -> curvatura = mf17;
+  if(x == mf4 & orientacion == mf2) -> curvatura = mf18;
+  if(x == mf4 & orientacion == mf3) -> curvatura = mf19;
+  if(x == mf5 & orientacion == mf0) -> curvatura = mf20;
+  if(x == mf5 & orientacion == mf1) -> curvatura = mf21;
+  if(x == mf5 & orientacion == mf2) -> curvatura = mf22;
+  if(x == mf5 & orientacion == mf3) -> curvatura = mf23;
+}
+
+system (Tx x, Torientacion orientacion : Tcurvatura curvatura) {
+  global(x, orientacion : curvatura);
+ }

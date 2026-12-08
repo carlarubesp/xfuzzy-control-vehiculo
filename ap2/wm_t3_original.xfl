@@ -1,0 +1,46 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tin0 [-9.900006,9.900006;256] {
+  fam[] xfl.triangular(0.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+}
+
+type Tin1 [-179.999786,179.999786;256] {
+  fam[] xfl.triangular(0.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+}
+
+type Tout [-0.4,0.4;256] {
+  mf0 xfl.singleton(-7.513925363857035E-20);
+  mf1 xfl.singleton(0.3972679531697553);
+  mf2 xfl.singleton(-0.3972679531697553);
+  mf3 xfl.singleton(-0.370081738728711);
+  mf4 xfl.singleton(0.370081738728711);
+  mf5 xfl.singleton(0.3776538410064506);
+  mf6 xfl.singleton(-0.3776538410064506);
+  mf7 xfl.singleton(-0.40000000000000013);
+  mf8 xfl.singleton(0.40000000000000013);
+}
+
+rulebase global (Tin0 in0, Tin1 in1 : Tout out) using global_opset {
+  if(in0 == mf1 & in1 == mf1) -> out = mf0;
+  if(in0 == mf1 & in1 == mf2) -> out = mf1;
+  if(in0 == mf1 & in1 == mf0) -> out = mf2;
+  if(in0 == mf2 & in1 == mf1) -> out = mf3;
+  if(in0 == mf0 & in1 == mf1) -> out = mf4;
+  if(in0 == mf2 & in1 == mf2) -> out = mf5;
+  if(in0 == mf0 & in1 == mf0) -> out = mf6;
+  if(in0 == mf2 & in1 == mf0) -> out = mf7;
+  if(in0 == mf0 & in1 == mf2) -> out = mf8;
+}
+
+system (Tin0 in0, Tin1 in1 : Tout out) {
+  global(in0, in1 : out);
+ }

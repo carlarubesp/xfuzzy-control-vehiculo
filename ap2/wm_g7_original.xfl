@@ -1,0 +1,128 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tin0 [-9.900006,9.900006;256] {
+  mf0 xfl.bell(-9.900006,1.9800011999999998);
+  mf1 xfl.bell(-6.600004,1.9800011999999998);
+  mf2 xfl.bell(-3.300002,1.9800011999999998);
+  mf3 xfl.bell(0.0,1.9800011999999998);
+  mf4 xfl.bell(3.300001999999999,1.9800011999999998);
+  mf5 xfl.bell(6.600004,1.9800011999999998);
+  mf6 xfl.bell(9.900006,1.9800011999999998);
+}
+
+type Tin1 [-179.999786,179.999786;256] {
+  mf0 xfl.bell(-179.999786,35.9999572);
+  mf1 xfl.bell(-119.99985733333332,35.9999572);
+  mf2 xfl.bell(-59.99992866666666,35.9999572);
+  mf3 xfl.bell(0.0,35.9999572);
+  mf4 xfl.bell(59.999928666666676,35.9999572);
+  mf5 xfl.bell(119.99985733333332,35.9999572);
+  mf6 xfl.bell(179.999786,35.9999572);
+}
+
+type Tout [-0.4,0.4;256] {
+  mf0 xfl.singleton(-6.797206256907839E-18);
+  mf1 xfl.singleton(-0.4);
+  mf2 xfl.singleton(0.39999999999999997);
+  mf3 xfl.singleton(0.38147170698272803);
+  mf4 xfl.singleton(-0.3814717069827282);
+  mf5 xfl.singleton(0.39999999999999997);
+  mf6 xfl.singleton(-0.39999999999999997);
+  mf7 xfl.singleton(0.08703377506790647);
+  mf8 xfl.singleton(-0.08703377506790638);
+  mf9 xfl.singleton(0.3870616245310002);
+  mf10 xfl.singleton(-0.3870616245310002);
+  mf11 xfl.singleton(-0.29218962316750413);
+  mf12 xfl.singleton(0.2921896231675042);
+  mf13 xfl.singleton(0.3617316515251108);
+  mf14 xfl.singleton(-0.3617316515251108);
+  mf15 xfl.singleton(-0.3999999999999999);
+  mf16 xfl.singleton(0.3999999999999999);
+  mf17 xfl.singleton(-0.4);
+  mf18 xfl.singleton(0.4);
+  mf19 xfl.singleton(-0.4000000000000001);
+  mf20 xfl.singleton(0.4000000000000001);
+  mf21 xfl.singleton(0.4);
+  mf22 xfl.singleton(-0.4);
+  mf23 xfl.singleton(0.4);
+  mf24 xfl.singleton(-0.4000000000000001);
+  mf25 xfl.singleton(0.4);
+  mf26 xfl.singleton(-0.4);
+  mf27 xfl.singleton(0.39999999999999997);
+  mf28 xfl.singleton(-0.39999999999999997);
+  mf29 xfl.singleton(0.39999999999999997);
+  mf30 xfl.singleton(-0.39999999999999997);
+  mf31 xfl.singleton(-0.4000000000000002);
+  mf32 xfl.singleton(0.40000000000000013);
+  mf33 xfl.singleton(-0.4);
+  mf34 xfl.singleton(0.4);
+  mf35 xfl.singleton(-0.4);
+  mf36 xfl.singleton(0.4);
+  mf37 xfl.singleton(-0.4);
+  mf38 xfl.singleton(0.4);
+  mf39 xfl.singleton(-0.4000000000000002);
+  mf40 xfl.singleton(0.4000000000000002);
+  mf41 xfl.singleton(-0.4);
+  mf42 xfl.singleton(0.4);
+  mf43 xfl.singleton(-0.3999999999999999);
+  mf44 xfl.singleton(0.4000000000000001);
+  mf45 xfl.singleton(-0.4);
+  mf46 xfl.singleton(0.3999999999999999);
+}
+
+rulebase global (Tin0 in0, Tin1 in1 : Tout out) using global_opset {
+  if(in0 == mf3 & in1 == mf3) -> out = mf0;
+  if(in0 == mf4 & in1 == mf3) -> out = mf1;
+  if(in0 == mf2 & in1 == mf3) -> out = mf2;
+  if(in0 == mf3 & in1 == mf4) -> out = mf3;
+  if(in0 == mf3 & in1 == mf2) -> out = mf4;
+  if(in0 == mf3 & in1 == mf5) -> out = mf5;
+  if(in0 == mf3 & in1 == mf1) -> out = mf6;
+  if(in0 == mf4 & in1 == mf4) -> out = mf7;
+  if(in0 == mf2 & in1 == mf2) -> out = mf8;
+  if(in0 == mf4 & in1 == mf5) -> out = mf9;
+  if(in0 == mf2 & in1 == mf1) -> out = mf10;
+  if(in0 == mf5 & in1 == mf4) -> out = mf11;
+  if(in0 == mf1 & in1 == mf2) -> out = mf12;
+  if(in0 == mf5 & in1 == mf5) -> out = mf13;
+  if(in0 == mf1 & in1 == mf1) -> out = mf14;
+  if(in0 == mf5 & in1 == mf3) -> out = mf15;
+  if(in0 == mf1 & in1 == mf3) -> out = mf16;
+  if(in0 == mf6 & in1 == mf4) -> out = mf17;
+  if(in0 == mf0 & in1 == mf2) -> out = mf18;
+  if(in0 == mf6 & in1 == mf3) -> out = mf19;
+  if(in0 == mf0 & in1 == mf3) -> out = mf20;
+  if(in0 == mf3 & in1 == mf6) -> out = mf21;
+  if(in0 == mf3 & in1 == mf0) -> out = mf22;
+  if(in0 == mf4 & in1 == mf6) -> out = mf23;
+  if(in0 == mf2 & in1 == mf0) -> out = mf24;
+  if(in0 == mf5 & in1 == mf6) -> out = mf25;
+  if(in0 == mf1 & in1 == mf0) -> out = mf26;
+  if(in0 == mf6 & in1 == mf5) -> out = mf27;
+  if(in0 == mf0 & in1 == mf1) -> out = mf28;
+  if(in0 == mf6 & in1 == mf6) -> out = mf29;
+  if(in0 == mf0 & in1 == mf0) -> out = mf30;
+  if(in0 == mf4 & in1 == mf1) -> out = mf31;
+  if(in0 == mf2 & in1 == mf5) -> out = mf32;
+  if(in0 == mf4 & in1 == mf0) -> out = mf33;
+  if(in0 == mf2 & in1 == mf6) -> out = mf34;
+  if(in0 == mf5 & in1 == mf0) -> out = mf35;
+  if(in0 == mf1 & in1 == mf6) -> out = mf36;
+  if(in0 == mf5 & in1 == mf1) -> out = mf37;
+  if(in0 == mf1 & in1 == mf5) -> out = mf38;
+  if(in0 == mf6 & in1 == mf1) -> out = mf39;
+  if(in0 == mf0 & in1 == mf5) -> out = mf40;
+  if(in0 == mf4 & in1 == mf2) -> out = mf41;
+  if(in0 == mf2 & in1 == mf4) -> out = mf42;
+  if(in0 == mf5 & in1 == mf2) -> out = mf43;
+  if(in0 == mf1 & in1 == mf4) -> out = mf44;
+  if(in0 == mf6 & in1 == mf2) -> out = mf45;
+  if(in0 == mf0 & in1 == mf4) -> out = mf46;
+}
+
+system (Tin0 in0, Tin1 in1 : Tout out) {
+  global(in0, in1 : out);
+ }
