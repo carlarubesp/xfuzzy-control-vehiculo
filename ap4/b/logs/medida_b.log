@@ -1,0 +1,4 @@
+# medida_b.log (iter, trn_error, trn_rmse, trn_mxae, trn_var, tst_error, tst_rmse, tst_mxae, tst_var)
+
+0 0.04 0.2 1.0 0.96 1.0 1.0 1.0 1.0 
+0 0.04 0.2 1.0 0.0 1.0 1.0 1.0 1.0 

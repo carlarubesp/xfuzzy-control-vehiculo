@@ -1,0 +1,4 @@
+# medida_a20.log (iter, trn_error, trn_rmse, trn_mxae, trn_var, tst_error, tst_rmse, tst_mxae, tst_var)
+
+0 0.029 0.17029386365926402 1.0 0.971 1.0 1.0 1.0 1.0 
+0 0.029 0.17029386365926402 1.0 0.0 1.0 1.0 1.0 1.0 
