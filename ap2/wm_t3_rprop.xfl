@@ -1,0 +1,46 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tx [-9.900006,9.900006;256] {
+  fam[] xfl.triangular(0.0);
+  izq fam[0];
+  centro fam[1];
+  der fam[2];
+}
+
+type Torientacion [-179.999786,179.999786;256] {
+  fam[] xfl.triangular(0.0);
+  morro_abajo_izq fam[0];
+  morro_centro fam[1];
+  morro_abajo_der fam[2];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  mf0 xfl.singleton(-1.18790162929372E-9);
+  mf1 xfl.singleton(0.4);
+  mf2 xfl.singleton(-0.4);
+  mf3 xfl.singleton(-0.4);
+  mf4 xfl.singleton(0.4);
+  mf5 xfl.singleton(0.4);
+  mf6 xfl.singleton(-0.4);
+  mf7 xfl.singleton(-0.4);
+  mf8 xfl.singleton(0.4);
+}
+
+rulebase global (Tx x, Torientacion orientacion : Tcurvatura curvatura) using global_opset {
+  if(x == centro & orientacion == morro_centro) -> curvatura = mf0;
+  if(x == centro & orientacion == morro_abajo_der) -> curvatura = mf1;
+  if(x == centro & orientacion == morro_abajo_izq) -> curvatura = mf2;
+  if(x == der & orientacion == morro_centro) -> curvatura = mf3;
+  if(x == izq & orientacion == morro_centro) -> curvatura = mf4;
+  if(x == der & orientacion == morro_abajo_der) -> curvatura = mf5;
+  if(x == izq & orientacion == morro_abajo_izq) -> curvatura = mf6;
+  if(x == der & orientacion == morro_abajo_izq) -> curvatura = mf7;
+  if(x == izq & orientacion == morro_abajo_der) -> curvatura = mf8;
+}
+
+system (Tx x, Torientacion orientacion : Tcurvatura curvatura) {
+  global(x, orientacion : curvatura);
+ }

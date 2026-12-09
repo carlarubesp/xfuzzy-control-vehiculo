@@ -1,0 +1,130 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tx [-9.900006,9.900006;256] {
+  fam[] xfl.triangular(-6.600004,-3.300002,0.0,3.300001999999999,6.600004);
+  izq_lejos fam[0];
+  izq_medio fam[1];
+  izq_cerca fam[2];
+  centro fam[3];
+  der_cerca fam[4];
+  der_medio fam[5];
+  der_lejos fam[6];
+}
+
+type Torientacion [-179.999786,179.999786;256] {
+  fam[] xfl.triangular(-119.99985733333332,-59.99992866666666,0.0,59.999928666666676,119.99985733333332);
+  morro_abajo_izq fam[0];
+  morro_izq_abajo fam[1];
+  morro_izq_arriba fam[2];
+  morro_centro fam[3];
+  morro_der_arriba fam[4];
+  morro_der_abajo fam[5];
+  morro_abajo_der fam[6];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  mf0 xfl.singleton(2.033056549508909E-7);
+  mf1 xfl.singleton(-0.4);
+  mf2 xfl.singleton(0.4);
+  mf3 xfl.singleton(0.4);
+  mf4 xfl.singleton(-0.4);
+  mf5 xfl.singleton(0.4);
+  mf6 xfl.singleton(-0.4);
+  mf7 xfl.singleton(0.0752560763758586);
+  mf8 xfl.singleton(-0.0752560763758586);
+  mf9 xfl.singleton(0.4);
+  mf10 xfl.singleton(-0.4);
+  mf11 xfl.singleton(-0.4);
+  mf12 xfl.singleton(0.4);
+  mf13 xfl.singleton(0.4);
+  mf14 xfl.singleton(-0.4);
+  mf15 xfl.singleton(-0.4);
+  mf16 xfl.singleton(0.4);
+  mf17 xfl.singleton(-0.4);
+  mf18 xfl.singleton(0.4);
+  mf19 xfl.singleton(-0.4);
+  mf20 xfl.singleton(0.3999999999999999);
+  mf21 xfl.singleton(0.3999999999999999);
+  mf22 xfl.singleton(-0.39999999999930674);
+  mf23 xfl.singleton(0.4);
+  mf24 xfl.singleton(-0.39999999999999936);
+  mf25 xfl.singleton(0.4);
+  mf26 xfl.singleton(-0.4);
+  mf27 xfl.singleton(0.4);
+  mf28 xfl.singleton(-0.4);
+  mf29 xfl.singleton(0.4);
+  mf30 xfl.singleton(-0.4);
+  mf31 xfl.singleton(-0.3999999999999999);
+  mf32 xfl.singleton(0.3999999999999999);
+  mf33 xfl.singleton(-0.4);
+  mf34 xfl.singleton(0.39999999999999997);
+  mf35 xfl.singleton(-0.39999999999999997);
+  mf36 xfl.singleton(0.39999999999999997);
+  mf37 xfl.singleton(-0.39999999999999997);
+  mf38 xfl.singleton(0.39999999999999997);
+  mf39 xfl.singleton(-0.3999999999999999);
+  mf40 xfl.singleton(0.39999999999999997);
+  mf41 xfl.singleton(-0.3999999999999999);
+  mf42 xfl.singleton(0.3999999999999999);
+  mf43 xfl.singleton(-0.39999999999999997);
+  mf44 xfl.singleton(0.39999999999999997);
+  mf45 xfl.singleton(-0.39999999999999997);
+  mf46 xfl.singleton(0.39999999999999997);
+}
+
+rulebase global (Tx x, Torientacion orientacion : Tcurvatura curvatura) using global_opset {
+  if(x == centro & orientacion == morro_centro) -> curvatura = mf0;
+  if(x == der_cerca & orientacion == morro_centro) -> curvatura = mf1;
+  if(x == izq_cerca & orientacion == morro_centro) -> curvatura = mf2;
+  if(x == centro & orientacion == morro_der_arriba) -> curvatura = mf3;
+  if(x == centro & orientacion == morro_izq_arriba) -> curvatura = mf4;
+  if(x == centro & orientacion == morro_der_abajo) -> curvatura = mf5;
+  if(x == centro & orientacion == morro_izq_abajo) -> curvatura = mf6;
+  if(x == der_cerca & orientacion == morro_der_arriba) -> curvatura = mf7;
+  if(x == izq_cerca & orientacion == morro_izq_arriba) -> curvatura = mf8;
+  if(x == der_cerca & orientacion == morro_der_abajo) -> curvatura = mf9;
+  if(x == izq_cerca & orientacion == morro_izq_abajo) -> curvatura = mf10;
+  if(x == der_medio & orientacion == morro_der_arriba) -> curvatura = mf11;
+  if(x == izq_medio & orientacion == morro_izq_arriba) -> curvatura = mf12;
+  if(x == der_medio & orientacion == morro_der_abajo) -> curvatura = mf13;
+  if(x == izq_medio & orientacion == morro_izq_abajo) -> curvatura = mf14;
+  if(x == der_medio & orientacion == morro_centro) -> curvatura = mf15;
+  if(x == izq_medio & orientacion == morro_centro) -> curvatura = mf16;
+  if(x == der_lejos & orientacion == morro_der_arriba) -> curvatura = mf17;
+  if(x == izq_lejos & orientacion == morro_izq_arriba) -> curvatura = mf18;
+  if(x == der_lejos & orientacion == morro_centro) -> curvatura = mf19;
+  if(x == izq_lejos & orientacion == morro_centro) -> curvatura = mf20;
+  if(x == centro & orientacion == morro_abajo_der) -> curvatura = mf21;
+  if(x == centro & orientacion == morro_abajo_izq) -> curvatura = mf22;
+  if(x == der_cerca & orientacion == morro_abajo_der) -> curvatura = mf23;
+  if(x == izq_cerca & orientacion == morro_abajo_izq) -> curvatura = mf24;
+  if(x == der_medio & orientacion == morro_abajo_der) -> curvatura = mf25;
+  if(x == izq_medio & orientacion == morro_abajo_izq) -> curvatura = mf26;
+  if(x == der_lejos & orientacion == morro_der_abajo) -> curvatura = mf27;
+  if(x == izq_lejos & orientacion == morro_izq_abajo) -> curvatura = mf28;
+  if(x == der_lejos & orientacion == morro_abajo_der) -> curvatura = mf29;
+  if(x == izq_lejos & orientacion == morro_abajo_izq) -> curvatura = mf30;
+  if(x == der_cerca & orientacion == morro_izq_abajo) -> curvatura = mf31;
+  if(x == izq_cerca & orientacion == morro_der_abajo) -> curvatura = mf32;
+  if(x == der_cerca & orientacion == morro_abajo_izq) -> curvatura = mf33;
+  if(x == izq_cerca & orientacion == morro_abajo_der) -> curvatura = mf34;
+  if(x == der_medio & orientacion == morro_abajo_izq) -> curvatura = mf35;
+  if(x == izq_medio & orientacion == morro_abajo_der) -> curvatura = mf36;
+  if(x == der_medio & orientacion == morro_izq_abajo) -> curvatura = mf37;
+  if(x == izq_medio & orientacion == morro_der_abajo) -> curvatura = mf38;
+  if(x == der_lejos & orientacion == morro_izq_abajo) -> curvatura = mf39;
+  if(x == izq_lejos & orientacion == morro_der_abajo) -> curvatura = mf40;
+  if(x == der_cerca & orientacion == morro_izq_arriba) -> curvatura = mf41;
+  if(x == izq_cerca & orientacion == morro_der_arriba) -> curvatura = mf42;
+  if(x == der_medio & orientacion == morro_izq_arriba) -> curvatura = mf43;
+  if(x == izq_medio & orientacion == morro_der_arriba) -> curvatura = mf44;
+  if(x == der_lejos & orientacion == morro_izq_arriba) -> curvatura = mf45;
+  if(x == izq_lejos & orientacion == morro_der_arriba) -> curvatura = mf46;
+}
+
+system (Tx x, Torientacion orientacion : Tcurvatura curvatura) {
+  global(x, orientacion : curvatura);
+ }

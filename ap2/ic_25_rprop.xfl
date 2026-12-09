@@ -1,0 +1,120 @@
+operatorset global_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tx [-9.900006,9.900006;256] {
+  mf0 xfl.bell(-0.9000000000000004,0.9900006);
+  mf1 xfl.bell(0.9000000000000004,0.9900006);
+  mf2 xfl.bell(0.34999999999999964,0.9900006);
+  mf3 xfl.bell(-0.34999999999999964,0.9900006);
+  mf4 xfl.bell(2.599999000000002,0.9900006);
+  mf5 xfl.bell(-2.5999990000000004,0.9900006);
+  mf6 xfl.bell(0.40000000000000036,0.9900006);
+  mf7 xfl.bell(-0.40000000000000036,0.9900006);
+  mf8 xfl.bell(0.0,0.9900006);
+  mf9 xfl.bell(-1.7499990000000007,0.9900006);
+  mf10 xfl.bell(1.7499990000000007,0.9900006);
+  mf11 xfl.bell(-3.649999,0.9900006);
+  mf12 xfl.bell(3.649999000000001,0.9900006);
+  mf13 xfl.bell(-4.45,0.9900006);
+  mf14 xfl.bell(4.450000000000001,0.9900006);
+  mf15 xfl.bell(-2.3499990000000004,0.9900006);
+  mf16 xfl.bell(2.3499990000000004,0.9900006);
+  mf17 xfl.bell(3.199999,0.9900006);
+  mf18 xfl.bell(-3.199999,0.9900006);
+  mf19 xfl.bell(4.199997999999999,0.9900006);
+  mf20 xfl.bell(-4.199998,0.9900006);
+  mf21 xfl.bell(-2.0999999999999996,0.9900006);
+  mf22 xfl.bell(2.0999999999999996,0.9900006);
+  mf23 xfl.bell(0.9499999999999975,0.9900006);
+  mf24 xfl.bell(-0.9499999999999993,0.9900006);
+}
+
+type Torientacion [-179.999786,179.999786;256] {
+  mf0 xfl.bell(-76.11349499999999,17.999978600000002);
+  mf1 xfl.bell(76.11349500000003,17.999978600000002);
+  mf2 xfl.bell(48.700222,17.999978600000002);
+  mf3 xfl.bell(-48.700222,17.999978600000002);
+  mf4 xfl.bell(-99.206902,17.999978600000002);
+  mf5 xfl.bell(99.20690199999999,17.999978600000002);
+  mf6 xfl.bell(-116.103813,17.999978600000002);
+  mf7 xfl.bell(116.10381300000003,17.999978600000002);
+  mf8 xfl.bell(0.0,17.999978600000002);
+  mf9 xfl.bell(-119.999916,17.999978600000002);
+  mf10 xfl.bell(119.99991600000001,17.999978600000002);
+  mf11 xfl.bell(62.612988,17.999978600000002);
+  mf12 xfl.bell(-62.612988,17.999978600000002);
+  mf13 xfl.bell(102.70900000000003,17.999978600000002);
+  mf14 xfl.bell(-102.709,17.999978600000002);
+  mf15 xfl.bell(-86.560173,17.999978600000002);
+  mf16 xfl.bell(86.56017299999999,17.999978600000002);
+  mf17 xfl.bell(-136.054398,17.999978600000002);
+  mf18 xfl.bell(136.05439799999996,17.999978600000002);
+  mf19 xfl.bell(72.54241900000002,17.999978600000002);
+  mf20 xfl.bell(-72.542419,17.999978600000002);
+  mf21 xfl.bell(-49.458496,17.999978600000002);
+  mf22 xfl.bell(49.458496,17.999978600000002);
+  mf23 xfl.bell(-145.084656,17.999978600000002);
+  mf24 xfl.bell(145.08465599999997,17.999978600000002);
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  mf0 xfl.singleton(-0.4);
+  mf1 xfl.singleton(0.4);
+  mf2 xfl.singleton(0.4);
+  mf3 xfl.singleton(-0.4);
+  mf4 xfl.singleton(-0.4);
+  mf5 xfl.singleton(0.4);
+  mf6 xfl.singleton(-0.4);
+  mf7 xfl.singleton(0.4);
+  mf8 xfl.singleton(-4.105705001621911E-9);
+  mf9 xfl.singleton(-0.4);
+  mf10 xfl.singleton(0.4);
+  mf11 xfl.singleton(0.4);
+  mf12 xfl.singleton(-0.4);
+  mf13 xfl.singleton(0.4);
+  mf14 xfl.singleton(-0.4);
+  mf15 xfl.singleton(-0.27432244578764087);
+  mf16 xfl.singleton(0.27432244578764087);
+  mf17 xfl.singleton(-0.4);
+  mf18 xfl.singleton(0.4);
+  mf19 xfl.singleton(-0.017321356289464206);
+  mf20 xfl.singleton(0.017321356289464206);
+  mf21 xfl.singleton(-0.13550072611571937);
+  mf22 xfl.singleton(0.13550072611571937);
+  mf23 xfl.singleton(-0.4);
+  mf24 xfl.singleton(0.4);
+}
+
+rulebase global (Tx x, Torientacion orientacion : Tcurvatura curvatura) using global_opset {
+  if(x == mf0 & orientacion == mf0) -> curvatura = mf0;
+  if(x == mf1 & orientacion == mf1) -> curvatura = mf1;
+  if(x == mf2 & orientacion == mf2) -> curvatura = mf2;
+  if(x == mf3 & orientacion == mf3) -> curvatura = mf3;
+  if(x == mf4 & orientacion == mf4) -> curvatura = mf4;
+  if(x == mf5 & orientacion == mf5) -> curvatura = mf5;
+  if(x == mf6 & orientacion == mf6) -> curvatura = mf6;
+  if(x == mf7 & orientacion == mf7) -> curvatura = mf7;
+  if(x == mf8 & orientacion == mf8) -> curvatura = mf8;
+  if(x == mf9 & orientacion == mf9) -> curvatura = mf9;
+  if(x == mf10 & orientacion == mf10) -> curvatura = mf10;
+  if(x == mf11 & orientacion == mf11) -> curvatura = mf11;
+  if(x == mf12 & orientacion == mf12) -> curvatura = mf12;
+  if(x == mf13 & orientacion == mf13) -> curvatura = mf13;
+  if(x == mf14 & orientacion == mf14) -> curvatura = mf14;
+  if(x == mf15 & orientacion == mf15) -> curvatura = mf15;
+  if(x == mf16 & orientacion == mf16) -> curvatura = mf16;
+  if(x == mf17 & orientacion == mf17) -> curvatura = mf17;
+  if(x == mf18 & orientacion == mf18) -> curvatura = mf18;
+  if(x == mf19 & orientacion == mf19) -> curvatura = mf19;
+  if(x == mf20 & orientacion == mf20) -> curvatura = mf20;
+  if(x == mf21 & orientacion == mf21) -> curvatura = mf21;
+  if(x == mf22 & orientacion == mf22) -> curvatura = mf22;
+  if(x == mf23 & orientacion == mf23) -> curvatura = mf23;
+  if(x == mf24 & orientacion == mf24) -> curvatura = mf24;
+}
+
+system (Tx x, Torientacion orientacion : Tcurvatura curvatura) {
+  global(x, orientacion : curvatura);
+ }
