@@ -1,0 +1,72 @@
+operatorset opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tx [-10.0,10.0;256] {
+  fam[] xfl.triangular(-5.0,0.0,5.0);
+  izq_lejos fam[0];
+  izq_cerca fam[1];
+  centro fam[2];
+  der_cerca fam[3];
+  der_lejos fam[4];
+}
+
+type Tref [-90.0,90.0;256] {
+  fam[] xfl.triangular(-45.0,0.0,45.0);
+  muy_neg fam[0];
+  neg fam[1];
+  cero fam[2];
+  pos fam[3];
+  muy_pos fam[4];
+}
+
+type Terror [-180.0,180.0;256] {
+  fam[] xfl.triangular(-90.0,0.0,90.0);
+  muy_neg fam[0];
+  neg fam[1];
+  cero fam[2];
+  pos fam[3];
+  muy_pos fam[4];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  fam[] xfl.triangular(-0.2,0.0,0.20000000000000007);
+  muy_neg fam[0];
+  neg fam[1];
+  cero fam[2];
+  pos fam[3];
+  muy_pos fam[4];
+}
+
+type Ty [-50.0,50.0;256] {
+  mf0 xfl.trapezoid(-75.0,-50.0,-25.0,0.0);
+  mf1 xfl.triangle(-25.0,0.0,25.0);
+  mf2 xfl.trapezoid(0.0,25.0,50.0,75.0);
+}
+
+rulebase deseado (Tx x : Tref ref) using opset {
+  if(x == izq_lejos) -> ref = muy_neg;
+  if(x == izq_cerca) -> ref = neg;
+  if(x == centro) -> ref = cero;
+  if(x == der_cerca) -> ref = pos;
+  if(x == der_lejos) -> ref = muy_pos;
+}
+
+rulebase volante (Terror error : Tcurvatura curvatura) using opset {
+  if(error == muy_neg) -> curvatura = muy_neg;
+  if(error == neg) -> curvatura = neg;
+  if(error == cero) -> curvatura = cero;
+  if(error == pos) -> curvatura = pos;
+  if(error == muy_pos) -> curvatura = muy_pos;
+}
+
+crisp {
+  resta xfsg.diffDeg();
+}
+
+system (Tx x, Terror orientacion, Ty y : Tcurvatura curvatura) {
+  deseado(x : i0);
+  resta(orientacion, i0 : i1);
+  volante(i1 : curvatura);
+ }

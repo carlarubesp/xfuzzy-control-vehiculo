@@ -1,0 +1,38 @@
+type Tx [-10.0,10.0;256] {
+  fam[] xfl.triangular(-5.0,0.0,5.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Tref [-90.0,90.0;256] {
+  fam[] xfl.triangular(-45.0,0.0,45.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Terror [-180.0,180.0;256] {
+  fam[] xfl.triangular(-90.0,0.0,90.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  fam[] xfl.triangular(-0.2,0.0,0.20000000000000007);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+system ( : ) {
+ }
