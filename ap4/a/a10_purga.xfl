@@ -1,0 +1,47 @@
+operatorset deteccion_opset {
+   and xfl.min();
+   defuz xfl.MaxLabel();
+}
+
+type Th [0.0,5.0;256] {
+  fam[] xfl.triangular(0.2631578947368421,0.5263157894736842,0.7894736842105263,1.0526315789473684,1.3157894736842104,1.5789473684210527,1.8421052631578947,2.1052631578947367,2.3684210526315788,2.631578947368421,2.894736842105263,3.1578947368421053,3.4210526315789473,3.6842105263157894,3.9473684210526314,4.2105263157894735,4.473684210526316,4.7368421052631575);
+  mf8 fam[8];
+  mf9 fam[9];
+  mf10 fam[10];
+  mf11 fam[11];
+  mf12 fam[12];
+  mf13 fam[13];
+}
+
+type Tphi [0.0,180.0;256] {
+  fam[] xfl.triangular(9.473684210526315,18.94736842105263,28.421052631578945,37.89473684210526,47.368421052631575,56.84210526315789,66.3157894736842,75.78947368421052,85.26315789473684,94.73684210526315,104.21052631578947,113.68421052631578,123.1578947368421,132.6315789473684,142.10526315789474,151.57894736842104,161.05263157894734,170.52631578947367);
+  mf5 fam[5];
+  mf6 fam[6];
+  mf7 fam[7];
+  mf8 fam[8];
+  mf9 fam[9];
+  mf10 fam[10];
+  mf11 fam[11];
+  mf12 fam[12];
+  mf13 fam[13];
+  mf14 fam[14];
+}
+
+type Tparar [0.0,1.0;256] {
+  si xfl.singleton(1.0);
+  no xfl.singleton(0.0);
+}
+
+rulebase deteccion (Th h, Tphi phi : Tparar parar) using deteccion_opset {
+  if(h <= mf8) -> parar = si;
+  if(h <= mf9 & phi >= mf5 & phi <= mf14) -> parar = si;
+  if(h <= mf12 & phi >= mf8 & phi <= mf11) -> parar = si;
+  if(h <= mf11 & phi >= mf7 & phi <= mf12) -> parar = si;
+  if(h <= mf10 & phi >= mf6 & phi <= mf13) -> parar = si;
+  if(h <= mf13 & phi >= mf9 & phi <= mf10) -> parar = si;
+  if(!((h <= mf10 & phi >= mf6 & phi <= mf13) | (h <= mf13 & phi >= mf9 & phi <= mf10) | (h <= mf11 & phi >= mf7 & phi <= mf12) | (h <= mf12 & phi >= mf8 & phi <= mf11) | (h <= mf9 & phi >= mf5 & phi <= mf14) | h <= mf8)) -> parar = no;
+}
+
+system (Th h, Tphi phi : Tparar parar) {
+  deteccion(h, phi : parar);
+ }

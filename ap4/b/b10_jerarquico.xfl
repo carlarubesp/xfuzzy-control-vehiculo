@@ -1,0 +1,66 @@
+operatorset distancia_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+operatorset escalon_opset {
+   and xfl.min();
+   defuz xfl.MaxLabel();
+}
+
+type Tphi [0.0,180.0;256] {
+  fam[] xfl.triangular(45.0,90.0,135.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Thmin [2.0,3.7417;256] {
+  mf0 xfl.singleton(2.0);
+  mf1 xfl.singleton(2.2709671349204577);
+  mf2 xfl.singleton(3.641431060503521);
+  mf3 xfl.singleton(2.270967134920458);
+  mf4 xfl.singleton(2.0);
+}
+
+type Th [0.0,5.0;256] {
+  fam[] xfl.triangular();
+  mf0 fam[0];
+  mf1 fam[1];
+}
+
+type Tdif [-3.8,4.0;256] {
+  fam[] xfl.triangular();
+  cerca fam[0];
+  lejos fam[1];
+}
+
+type Tparar [0.0,1.0;256] {
+  no xfl.singleton(0.0);
+  si xfl.singleton(1.0);
+}
+
+rulebase distancia (Tphi phi : Thmin hmin) using distancia_opset {
+  if(phi == mf0) -> hmin = mf0;
+  if(phi == mf1) -> hmin = mf1;
+  if(phi == mf2) -> hmin = mf2;
+  if(phi == mf3) -> hmin = mf3;
+  if(phi == mf4) -> hmin = mf4;
+}
+
+rulebase escalon (Tdif dif : Tparar parar) using escalon_opset {
+  if(dif == cerca) -> parar = si;
+  if(dif == lejos) -> parar = no;
+}
+
+crisp {
+  resta xfsg.diffDeg();
+}
+
+system (Tphi phi, Th h : Tparar parar) {
+  distancia(phi : i0);
+  resta(h, i0 : i1);
+  escalon(i1 : parar);
+ }

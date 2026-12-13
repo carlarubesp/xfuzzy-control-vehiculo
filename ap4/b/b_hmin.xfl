@@ -1,0 +1,33 @@
+operatorset distancia_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+type Tphi [0.0,180.0;256] {
+  fam[] xfl.triangular(45.0,90.0,135.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Thmin [2.0,3.7417;256] {
+  mf0 xfl.singleton(2.02360318627451);
+  mf1 xfl.singleton(2.404053743315507);
+  mf2 xfl.singleton(3.339411543450065);
+  mf3 xfl.singleton(2.4040537433155076);
+  mf4 xfl.singleton(2.02360318627451);
+}
+
+rulebase distancia (Tphi phi : Thmin hmin) using distancia_opset {
+  if(phi == mf0) -> hmin = mf0;
+  if(phi == mf1) -> hmin = mf1;
+  if(phi == mf2) -> hmin = mf2;
+  if(phi == mf3) -> hmin = mf3;
+  if(phi == mf4) -> hmin = mf4;
+}
+
+system (Tphi phi : Thmin hmin) {
+  distancia(phi : hmin);
+ }
