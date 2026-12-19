@@ -1,0 +1,293 @@
+operatorset volante_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+operatorset distancia_opset {
+   and xfl.prod();
+   defuz xfl.FuzzyMean();
+}
+
+operatorset escalon_opset {
+   and xfl.min();
+   defuz xfl.MaxLabel();
+}
+
+operatorset pedal_opset {
+   and xfl.prod();
+   defuz xfsg.FuzzyMean();
+}
+
+type Tx [-9.900006,9.900006;256] {
+  fam[] xfl.triangular(-6.600004,-3.300002,0.0,3.300001999999999,6.600004);
+  izq_lejos fam[0];
+  izq_medio fam[1];
+  izq_cerca fam[2];
+  centro fam[3];
+  der_cerca fam[4];
+  der_medio fam[5];
+  der_lejos fam[6];
+}
+
+type Torientacion [-179.999786,179.999786;256] {
+  fam[] xfl.triangular(-119.99985733333332,-59.99992866666666,0.0,59.999928666666676,119.99985733333332);
+  morro_abajo_izq fam[0];
+  morro_izq_abajo fam[1];
+  morro_izq_arriba fam[2];
+  morro_centro fam[3];
+  morro_der_arriba fam[4];
+  morro_der_abajo fam[5];
+  morro_abajo_der fam[6];
+}
+
+type Tcurvatura [-0.4,0.4;256] {
+  mf0 xfl.singleton(2.033056549508909E-7);
+  mf1 xfl.singleton(-0.4);
+  mf2 xfl.singleton(0.4);
+  mf3 xfl.singleton(0.4);
+  mf4 xfl.singleton(-0.4);
+  mf5 xfl.singleton(0.4);
+  mf6 xfl.singleton(-0.4);
+  mf7 xfl.singleton(0.0752560763758586);
+  mf8 xfl.singleton(-0.0752560763758586);
+  mf9 xfl.singleton(0.4);
+  mf10 xfl.singleton(-0.4);
+  mf11 xfl.singleton(-0.4);
+  mf12 xfl.singleton(0.4);
+  mf13 xfl.singleton(0.4);
+  mf14 xfl.singleton(-0.4);
+  mf15 xfl.singleton(-0.4);
+  mf16 xfl.singleton(0.4);
+  mf17 xfl.singleton(-0.4);
+  mf18 xfl.singleton(0.4);
+  mf19 xfl.singleton(-0.4);
+  mf20 xfl.singleton(0.3999999999999999);
+  mf21 xfl.singleton(0.3999999999999999);
+  mf22 xfl.singleton(-0.39999999999930674);
+  mf23 xfl.singleton(0.4);
+  mf24 xfl.singleton(-0.39999999999999936);
+  mf25 xfl.singleton(0.4);
+  mf26 xfl.singleton(-0.4);
+  mf27 xfl.singleton(0.4);
+  mf28 xfl.singleton(-0.4);
+  mf29 xfl.singleton(0.4);
+  mf30 xfl.singleton(-0.4);
+  mf31 xfl.singleton(-0.3999999999999999);
+  mf32 xfl.singleton(0.3999999999999999);
+  mf33 xfl.singleton(-0.4);
+  mf34 xfl.singleton(0.39999999999999997);
+  mf35 xfl.singleton(-0.39999999999999997);
+  mf36 xfl.singleton(0.39999999999999997);
+  mf37 xfl.singleton(-0.39999999999999997);
+  mf38 xfl.singleton(0.39999999999999997);
+  mf39 xfl.singleton(-0.3999999999999999);
+  mf40 xfl.singleton(0.39999999999999997);
+  mf41 xfl.singleton(-0.3999999999999999);
+  mf42 xfl.singleton(0.3999999999999999);
+  mf43 xfl.singleton(-0.39999999999999997);
+  mf44 xfl.singleton(0.39999999999999997);
+  mf45 xfl.singleton(-0.39999999999999997);
+  mf46 xfl.singleton(0.39999999999999997);
+}
+
+type Tphi [0.0,180.0;256] {
+  fam[] xfl.triangular(45.0,90.0,135.0);
+  mf0 fam[0];
+  mf1 fam[1];
+  mf2 fam[2];
+  mf3 fam[3];
+  mf4 fam[4];
+}
+
+type Thmin [2.0,3.7417;256] {
+  mf0 xfl.singleton(2.0);
+  mf1 xfl.singleton(2.2709671349204577);
+  mf2 xfl.singleton(3.641431060503521);
+  mf3 xfl.singleton(2.270967134920458);
+  mf4 xfl.singleton(2.0);
+}
+
+type Th [0.0,5.0;256] {
+  fam[] xfl.triangular();
+  mf0 fam[0];
+  mf1 fam[1];
+}
+
+type Tdif [-3.8,4.0;256] {
+  fam[] xfl.triangular();
+  cerca fam[0];
+  lejos fam[1];
+}
+
+type Tparar [0.0,1.0;256] {
+  no xfl.singleton(0.0);
+  si xfl.singleton(1.0);
+}
+
+type Tv [-1.0,1.0;256] {
+  fam[] xfl.triangular(0.0);
+  atras fam[0];
+  parado fam[1];
+  adelante fam[2];
+}
+
+type Taceleracion [-2.0,2.0;256] {
+  fam[] xfl.triangular(0.0);
+  hacia_atras fam[0];
+  nada fam[1];
+  hacia_delante fam[2];
+}
+
+type Ty [-50.0,90.0;256] {
+  fam[] xfl.triangular();
+  cerca fam[0];
+  lejos fam[1];
+}
+
+type Tsentido [-1.0,1.0;256] {
+  atras xfl.singleton(-1.0);
+  adelante xfl.singleton(1.0);
+}
+
+type Tx_fin [-9.9,9.9;256] {
+  fam[] xfl.triangular(-0.4,0.0,0.4);
+  mf0 fam[0];
+  izq fam[1];
+  centro fam[2];
+  der fam[3];
+  mf4 fam[4];
+}
+
+type Tori_fin [-180.0,180.0;256] {
+  fam[] xfl.triangular(-10.0,0.0,10.0);
+  mf0 fam[0];
+  izq fam[1];
+  recto fam[2];
+  der fam[3];
+  mf4 fam[4];
+}
+
+type Tgiro [-0.4,0.4;256] {
+  fam[] xfl.triangular(0.0);
+  neg fam[0];
+  cero fam[1];
+  pos fam[2];
+}
+
+operatorset marcha_opset {
+   and xfl.min();
+   or xfl.max();
+   defuz xfl.MaxLabel();
+}
+
+rulebase volante (Tx x, Torientacion orientacion : Tcurvatura curvatura) using volante_opset {
+  if(x == centro & orientacion == morro_centro) -> curvatura = mf0;
+  if(x == der_cerca & orientacion == morro_centro) -> curvatura = mf1;
+  if(x == izq_cerca & orientacion == morro_centro) -> curvatura = mf2;
+  if(x == centro & orientacion == morro_der_arriba) -> curvatura = mf3;
+  if(x == centro & orientacion == morro_izq_arriba) -> curvatura = mf4;
+  if(x == centro & orientacion == morro_der_abajo) -> curvatura = mf5;
+  if(x == centro & orientacion == morro_izq_abajo) -> curvatura = mf6;
+  if(x == der_cerca & orientacion == morro_der_arriba) -> curvatura = mf7;
+  if(x == izq_cerca & orientacion == morro_izq_arriba) -> curvatura = mf8;
+  if(x == der_cerca & orientacion == morro_der_abajo) -> curvatura = mf9;
+  if(x == izq_cerca & orientacion == morro_izq_abajo) -> curvatura = mf10;
+  if(x == der_medio & orientacion == morro_der_arriba) -> curvatura = mf11;
+  if(x == izq_medio & orientacion == morro_izq_arriba) -> curvatura = mf12;
+  if(x == der_medio & orientacion == morro_der_abajo) -> curvatura = mf13;
+  if(x == izq_medio & orientacion == morro_izq_abajo) -> curvatura = mf14;
+  if(x == der_medio & orientacion == morro_centro) -> curvatura = mf15;
+  if(x == izq_medio & orientacion == morro_centro) -> curvatura = mf16;
+  if(x == der_lejos & orientacion == morro_der_arriba) -> curvatura = mf17;
+  if(x == izq_lejos & orientacion == morro_izq_arriba) -> curvatura = mf18;
+  if(x == der_lejos & orientacion == morro_centro) -> curvatura = mf19;
+  if(x == izq_lejos & orientacion == morro_centro) -> curvatura = mf20;
+  if(x == centro & orientacion == morro_abajo_der) -> curvatura = mf21;
+  if(x == centro & orientacion == morro_abajo_izq) -> curvatura = mf22;
+  if(x == der_cerca & orientacion == morro_abajo_der) -> curvatura = mf23;
+  if(x == izq_cerca & orientacion == morro_abajo_izq) -> curvatura = mf24;
+  if(x == der_medio & orientacion == morro_abajo_der) -> curvatura = mf25;
+  if(x == izq_medio & orientacion == morro_abajo_izq) -> curvatura = mf26;
+  if(x == der_lejos & orientacion == morro_der_abajo) -> curvatura = mf27;
+  if(x == izq_lejos & orientacion == morro_izq_abajo) -> curvatura = mf28;
+  if(x == der_lejos & orientacion == morro_abajo_der) -> curvatura = mf29;
+  if(x == izq_lejos & orientacion == morro_abajo_izq) -> curvatura = mf30;
+  if(x == der_cerca & orientacion == morro_izq_abajo) -> curvatura = mf31;
+  if(x == izq_cerca & orientacion == morro_der_abajo) -> curvatura = mf32;
+  if(x == der_cerca & orientacion == morro_abajo_izq) -> curvatura = mf33;
+  if(x == izq_cerca & orientacion == morro_abajo_der) -> curvatura = mf34;
+  if(x == der_medio & orientacion == morro_abajo_izq) -> curvatura = mf35;
+  if(x == izq_medio & orientacion == morro_abajo_der) -> curvatura = mf36;
+  if(x == der_medio & orientacion == morro_izq_abajo) -> curvatura = mf37;
+  if(x == izq_medio & orientacion == morro_der_abajo) -> curvatura = mf38;
+  if(x == der_lejos & orientacion == morro_izq_abajo) -> curvatura = mf39;
+  if(x == izq_lejos & orientacion == morro_der_abajo) -> curvatura = mf40;
+  if(x == der_cerca & orientacion == morro_izq_arriba) -> curvatura = mf41;
+  if(x == izq_cerca & orientacion == morro_der_arriba) -> curvatura = mf42;
+  if(x == der_medio & orientacion == morro_izq_arriba) -> curvatura = mf43;
+  if(x == izq_medio & orientacion == morro_der_arriba) -> curvatura = mf44;
+  if(x == der_lejos & orientacion == morro_izq_arriba) -> curvatura = mf45;
+  if(x == izq_lejos & orientacion == morro_der_arriba) -> curvatura = mf46;
+}
+
+rulebase distancia (Tphi phi : Thmin hmin) using distancia_opset {
+  if(phi == mf0) -> hmin = mf0;
+  if(phi == mf1) -> hmin = mf1;
+  if(phi == mf2) -> hmin = mf2;
+  if(phi == mf3) -> hmin = mf3;
+  if(phi == mf4) -> hmin = mf4;
+}
+
+rulebase escalon (Tdif dif : Tparar parar) using escalon_opset {
+  if(dif == cerca) -> parar = si;
+  if(dif == lejos) -> parar = no;
+}
+
+rulebase terminado (Tparar parar, Tx_fin x, Tori_fin orientacion : Tparar fin) using marcha_opset {
+  if(parar == si & x == centro & orientacion == recto) -> fin = si;
+  if(parar == no | x != centro | orientacion != recto) -> fin = no;
+}
+
+rulebase marcha (Tsentido antes, Tparar parar, Tparar fin, Ty y : Tsentido sentido) using marcha_opset {
+  if(antes == atras & parar == no) -> sentido = atras;
+  if(antes == atras & fin == si) -> sentido = atras;
+  if(antes == atras & parar == si & fin == no) -> sentido = adelante;
+  if(antes == adelante & y == cerca) -> sentido = adelante;
+  if(antes == adelante & y == lejos) -> sentido = atras;
+}
+
+rulebase pedal (Tsentido sentido, Tparar fin, Tv v : Taceleracion aceleracion) using pedal_opset {
+  if(fin == no & sentido == atras & v == atras) -> aceleracion = nada;
+  if(fin == no & sentido == atras & v == parado) -> aceleracion = hacia_atras;
+  if(fin == no & sentido == atras & v == adelante) -> aceleracion = hacia_atras;
+  if(fin == no & sentido == adelante & v == atras) -> aceleracion = hacia_delante;
+  if(fin == no & sentido == adelante & v == parado) -> aceleracion = hacia_delante;
+  if(fin == no & sentido == adelante & v == adelante) -> aceleracion = nada;
+  if(fin == si & v == atras) -> aceleracion = hacia_delante;
+  if(fin == si & v == parado) -> aceleracion = nada;
+  if(fin == si & v == adelante) -> aceleracion = hacia_atras;
+}
+
+rulebase direccion (Tsentido sentido, Tgiro giro, Tori_fin orientacion : Tgiro curvatura) using pedal_opset {
+  if(sentido == atras & giro == neg) -> curvatura = neg;
+  if(sentido == atras & giro == cero) -> curvatura = cero;
+  if(sentido == atras & giro == pos) -> curvatura = pos;
+  if(sentido == adelante & orientacion <= izq) -> curvatura = pos;
+  if(sentido == adelante & orientacion == recto) -> curvatura = cero;
+  if(sentido == adelante & orientacion >= der) -> curvatura = neg;
+}
+
+crisp {
+  resta xfsg.diffDeg();
+}
+
+system (Tx x, Torientacion orientacion, Ty y, Tv v, Th h, Tphi phi, Tsentido antes : Tgiro curvatura, Taceleracion aceleracion, Tsentido sentido) {
+  volante(x, orientacion : i0);
+  distancia(phi : i1);
+  resta(h, i1 : i2);
+  escalon(i2 : i3);
+  terminado(i3, x, orientacion : i4);
+  marcha(antes, i3, i4, y : sentido);
+  pedal(sentido, i4, v : aceleracion);
+  direccion(sentido, i0, orientacion : curvatura);
+ }
