@@ -42,6 +42,8 @@ También se observa:
   cada $(x, phi)$ con curvatura $c$ existe $(-x, -phi)$ con curvatura $-c$. Un
   controlador bueno debe ser simétrico.
 - *Hay zonas sin ejemplos, huecos.* Un ejemplo es $x approx -9$ m con
-  $phi approx 180°$, y su espejo.
+  $phi approx 180°$, y su espejo. Por eso, Wang & Mendel con 7 funciones por
+  entrada deja 2 de las 49 reglas sin crear (apartado 2).
 - *Tampoco hay casi ejemplos con el coche recto y lejos de la línea*: con
-  $|phi| < 10°$ y $|x| >$ 2 m solo hay 6 de 1564, en $x approx$ ±5 y ±7,5 m.
+  $|phi| < 10°$ y $|x| >$ 2 m solo hay 6 de 1564, en $x approx$ ±5 y ±7,5 m. Por
+  eso Incremental Clustering no crea reglas en esa zona (apartado 2).
