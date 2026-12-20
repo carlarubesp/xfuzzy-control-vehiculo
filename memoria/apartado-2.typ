@@ -105,7 +105,7 @@ menos. La desventaja de usar 7 es que aumenta el tamaño (47 reglas en vez de
 
 El tipo de función apenas cambia el error, un 3 % como máximo (@fig-error2), ya
 que lo que importa es el número de funciones y dónde están. En cambio, sí
-influye en el control (@tab-tipo), dentro del rango de los datos, los triángulos
+influye en el control (@tab-tipo). Dentro del rango de los datos, los triángulos
 son mejores. Esto puede deberse a que en cada punto solo se activan las reglas
 vecinas, mientras que las campanas tienen colas que mezclan otras reglas.
 

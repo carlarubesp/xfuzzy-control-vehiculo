@@ -44,7 +44,7 @@ multiplicarse (serían 5 × 5 = 25). La resta se hace con el bloque crisp
 `diffDeg`, ya que son ángulos y hay que corregir el salto de 180° a −180°. Por
 ejemplo, con $phi = -170°$ y una orientación deseada de 46°, la resta normal da
 −216°, mientras que `diffDeg` da 144°, que es el mismo giro por el lado corto.
-El orden de la resta importa (orientación _menos_ deseada) ya que al revés, el
+El orden de la resta importa (orientación _menos_ deseada), ya que, al revés, el
 coche giraría hacia el lado contrario. Se usan `prod` y FuzzyMean, como en los
 apartados anteriores.
 
