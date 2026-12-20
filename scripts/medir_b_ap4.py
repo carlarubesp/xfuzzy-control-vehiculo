@@ -1,6 +1,6 @@
 """Mide el diseño (b) del apartado 4 con cada margen, antes y después de ajustarlo.
 
-Lee los consecuentes de ap4/b_hmin.xfl (Wang & Mendel) y ap4/b_hmin_rprop.xfl (RProp),
+Lee los consecuentes de ap4/b/b_hmin.xfl (Wang & Mendel) y ap4/b/b_hmin_rprop.xfl (RProp),
 y cuenta aciertos, FN y FP sobre ap4/datos/prueba.trn. Con una familia de triángulos,
 FuzzyMean es la interpolación lineal entre picos.
 Uso: python3 scripts/medir_b_ap4.py
@@ -22,7 +22,7 @@ real = datos.hmin(phi)
 print("| Base distancia | Margen (m) | Aciertos (%) | FN | FN mas profundo (cm) | FP |")
 print("|---|---|---|---|---|---|")
 for nombre, fichero in (("sin ajustar", "b_hmin.xfl"), ("ajustada", "b_hmin_rprop.xfl")):
-    texto = (AP4 / fichero).read_text()
+    texto = (AP4 / "b" / fichero).read_text()
     valores = [float(v) for v in re.findall(r"mf\d xfl\.singleton\(([-\d.]+)\)", texto)]
     aprendida = np.interp(phi, PICOS, valores)
     for m in (0, 0.1, 0.2):

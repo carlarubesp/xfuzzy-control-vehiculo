@@ -5,7 +5,7 @@
 (b) Giro máximo para esquivar: el láser recorre un arco de radio Rmin y el coche
     necesita 2 m a ese lado. Dentro de la franja, choca.
 Zona de parada: (|x| + Rmin)^2 + y^2 < (Rmin + 2)^2, con Rmin = 2.5 m.
-Salida: ap4/capturas/ap4_angulo_laser.png
+Salida: memoria/figuras/ap4/ap4_angulo_laser.png
 """
 from pathlib import Path
 
@@ -19,7 +19,7 @@ from matplotlib.transforms import Affine2D
 
 RMIN = 2.5
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "ap4" / "capturas" / "ap4_angulo_laser.png"
+SALIDA = RAIZ / "memoria" / "figuras" / "ap4" / "ap4_angulo_laser.png"
 
 ROJO, VERDE, TINTA, GRIS = "#c22f2f", "#16803c", "#1f2937", "#8b93a0"
 AMARILLO = "#fdf3a7"

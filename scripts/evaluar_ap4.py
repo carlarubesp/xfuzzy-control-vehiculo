@@ -3,7 +3,7 @@
 Reproduce la inferencia de Xfuzzy: familias de triángulos, and = min, or = max,
 not = 1 - x, relaciones ==, <=, >= y MaxLabel
 (la salida es el valor de la etiqueta con mayor activación).
-Uso: python3 scripts/evaluar_ap4.py ap4/a_wm20.xfl ap4/datos/prueba.trn
+Uso: python3 scripts/evaluar_ap4.py ap4/a/a_wm20.xfl ap4/datos/prueba.trn
 """
 import re
 import sys
