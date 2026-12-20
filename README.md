@@ -19,12 +19,14 @@ La idea que recorre el trabajo es que **aprender bien no es lo mismo que control
 | 3 | Dividir el volante en dos bases de reglas | se mantiene `wm_t7_rprop` |
 | 4 | Detectar obstáculos muy cercanos | [`ap4/b/b10_jerarquico.xfl`](ap4/b/b10_jerarquico.xfl) |
 | 5 | Aparcar y frenar ante un obstáculo | [`ap5/aparcar_frenar.xfl`](ap5/aparcar_frenar.xfl) |
+| 6 | Frenar, avanzar y volver a aparcar | [`ap6/aparcar_maniobrar.xfl`](ap6/aparcar_maniobrar.xfl) |
 
 - El controlador con menos error del apartado 1 (RProp con todos los parámetros) se descarta, porque pierde la simetría.
 - Wang & Mendel con 7 triángulos por entrada es el volante elegido. Desde (9 m, 0°) se coloca en 21 s, frente a los 38 s del Flat.
 - El volante jerárquico conduce mejor que el Flat con 10 reglas en vez de 25, pero se pasa más y tarda más que el elegido.
 - El detector elegido acierta en el 98,15 % de los 2000 puntos de prueba y no deja pasar ningún obstáculo inevitable.
 - Con el pedal, el coche no choca en ninguna de las seis simulaciones. Lo más cerca que se queda del obstáculo es a 2,06 m.
+- Con la marcha adelante, las dos salidas en las que el coche se quedaba torcido acaban aparcadas con una sola maniobra.
 
 ## Estructura del repositorio
 
@@ -41,6 +43,7 @@ ap4/          detector de obstáculos
   b/          varias bases de reglas
   datos/      datos de diseño y de prueba
 ap5/          volante, detector y pedal en un solo sistema
+ap6/          lo mismo, con marcha adelante y atrás
 scripts/      cálculos y figuras de la memoria
 memoria/      memoria en Typst
   anexos/     un archivo por anexo
@@ -61,6 +64,7 @@ Dentro de cada apartado, según lo que necesite:
 
 - **`Modelback`**: el de partida. Va marcha atrás a velocidad fija y se usa en los apartados 1 a 3.
 - **`Mimodelo1`**: el del apartado 5. Añade el pedal (la velocidad depende de la aceleración) y el láser trasero que mide el obstáculo.
+- **`Mimodelo2`**: el del apartado 6. Es `Mimodelo1` con marcha adelante.
 
 ### Nombres de los archivos
 
@@ -68,7 +72,7 @@ Dentro de cada apartado, según lo que necesite:
 - **`_rprop`**: el sistema ya entrenado.
 - **Apartado 2**: `wm` es Wang & Mendel, `ig` es Incremental Grid e `ic` es Incremental Clustering. La letra y el número son el tipo y la cantidad de funciones: `wm_t7` usa 7 triángulos por entrada y `wm_g5`, 5 campanas.
 - **Apartado 4**: en el diseño (a), `a`, `a10` y `a20` son los márgenes de 0, 0,1 y 0,2 m, y el final indica el paso de la simplificación: `wm20`, `tabular`, `negada`, `expandida` y `purga`. En el (b), `b10` tiene 0,1 m de margen y `b`, 0,2 m.
-- **Apartado 5**: `aparcar_frenar_base.xfl` es el volante y el detector en un mismo archivo, todavía sin el pedal.
+- **Apartados 5 y 6**: `aparcar_frenar_base.xfl` y `aparcar_maniobrar_base.xfl` son el volante y el detector en un mismo archivo, todavía sin las bases nuevas. En `ap6/logs/lejos/`, el número es la distancia probada.
 - **Simulaciones**: el final indica la salida. `x9_90` es x = 9 m y 90°, `xm9` es x = −9 m y `xm1_m180` es x = −1 m y −180°.
 
 ## Cómo abrirlo en Xfuzzy
@@ -93,7 +97,7 @@ Crean los datos del apartado 4 y analizan los registros de Xfuzzy. Necesitan Pyt
 | Script | Qué hace |
 |---|---|
 | `analisis_ap1.ipynb` | Tablas y figuras del apartado 1 |
-| `graficas_ap1.py` a `graficas_ap5.py` | Métricas y figuras de cada apartado |
+| `graficas_ap1.py` a `graficas_ap6.py` | Métricas y figuras de cada apartado |
 | `simetria.py` | Giro a 1 m y simetría de los controladores |
 | `datos_ap4.py` | Genera los datos del apartado 4 |
 | `evaluar_ap4.py`, `medir_b_ap4.py` | Aciertos y fallos de los detectores |
