@@ -11,10 +11,11 @@ Carla Rubio Espiñeira, diciembre de 2026.
 | Apartado | Carpeta | Sistema elegido |
 |---|---|---|
 | 1. Sistema Flat entrenado | `ap1/a/` (solo consecuentes), `ap1/b/` (todos los parámetros) | `ap1/a/a_rprop.xfl` |
+| 2. Sistemas creados con `xfdm` | `ap2/` | `ap2/wm_t7_rprop.xfl` |
 
 Dentro de cada apartado:
 
-- `*.xfl`: los sistemas.
+- `*.xfl`: los sistemas. En `ap2/`, los que acaban en `_original` son los que crea `xfdm`, antes de poner nombres claros a las etiquetas, y los que acaban en `_rprop`, los entrenados.
 - `configs/`: configuraciones de `xfdm` y `xfsl`, junto a los datos (`.trn`) que usan.
 - `sim/`: configuraciones de `xfsim`, junto al modelo del vehículo (`.class`) que usan, y los `_sim.xfl`, que son los controladores con la entrada `y` añadida para poder simularlos.
 - `logs/` y `logs/sim/`: registros del entrenamiento y de las simulaciones.
@@ -50,6 +51,8 @@ El nombre del registro indica la salida: `x9_90` es x = 9 m y 90°, `xm9` es x =
 | `analisis_back3.ipynb`, `anexo_back3.py` | Cifras y gráfica del Anexo A |
 | `analisis_ap1.ipynb` | Tablas y figuras del apartado 1 |
 | `graficas_ap1.py` | Métricas del apartado 1 |
+| `graficas_ap2.py` | Métricas y figuras del apartado 2 |
+| `renombrar.py` | Pone nombres claros a un sistema de `xfdm` |
 | `simetria.py` | Giro a 1 m y simetría de los controladores, a partir de los registros de `xfsim` |
 
 Los scripts de Python necesitan `numpy` y `matplotlib`, y los cuadernos, también `pandas`. La memoria se compila con `typst compile memoria/main.typ`.
