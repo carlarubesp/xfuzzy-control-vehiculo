@@ -28,6 +28,10 @@ La idea que recorre el trabajo es que **aprender bien no es lo mismo que control
 - Con el pedal, el coche no choca en ninguna de las seis simulaciones. Lo más cerca que se queda del obstáculo es a 2,06 m.
 - Con la marcha adelante, las dos salidas en las que el coche se quedaba torcido acaban aparcadas con una sola maniobra.
 
+![Trayectorias del coche en el apartado 6: retrocede, avanza para enderezarse y vuelve a aparcar ante el obstáculo](memoria/figuras/ap6/ap6_trayectorias.png)
+
+*Las dos maniobras del apartado 6. La cruz es el obstáculo y el rectángulo, el coche ya aparcado.*
+
 ## Estructura del repositorio
 
 ```text
@@ -71,8 +75,9 @@ Dentro de cada apartado, según lo que necesite:
 - **`_original`**: el sistema tal como sale de Xfuzzy. El que no lo lleva es el mismo, con nombres claros en las etiquetas.
 - **`_rprop`**: el sistema ya entrenado.
 - **Apartado 2**: `wm` es Wang & Mendel, `ig` es Incremental Grid e `ic` es Incremental Clustering. La letra y el número son el tipo y la cantidad de funciones: `wm_t7` usa 7 triángulos por entrada y `wm_g5`, 5 campanas.
+- **Apartado 3**: `jerarquico_tipos.xfl` tiene solo los tipos, todavía sin reglas; `jerarquico.xfl` es el sistema sin entrenar.
 - **Apartado 4**: en el diseño (a), `a`, `a10` y `a20` son los márgenes de 0, 0,1 y 0,2 m, y el final indica el paso de la simplificación: `wm20`, `tabular`, `negada`, `expandida` y `purga`. En el (b), `b10` tiene 0,1 m de margen y `b`, 0,2 m.
-- **Apartados 5 y 6**: `aparcar_frenar_base.xfl` y `aparcar_maniobrar_base.xfl` son el volante y el detector en un mismo archivo, todavía sin las bases nuevas. En `ap6/logs/lejos/`, el número es la distancia probada.
+- **Apartados 5 y 6**: `aparcar_frenar_base.xfl` y `aparcar_maniobrar_base.xfl` son el volante y el detector en un mismo archivo, todavía sin las bases nuevas ni el sistema montado. En `ap6/logs/lejos/`, el número es la distancia probada.
 - **Simulaciones**: el final indica la salida. `x9_90` es x = 9 m y 90°, `xm9` es x = −9 m y `xm1_m180` es x = −1 m y −180°.
 
 ## Cómo abrirlo en Xfuzzy
@@ -83,7 +88,7 @@ Cada configuración tiene al lado los archivos que usa, así que no hay que camb
 2. Abre la herramienta (`xfdm`, `xfsl` o `xfsim`) y pulsa *Load* para cargar el `.cfg`.
 3. Pulsa *Run*. El registro se guarda en la carpeta desde la que se abrió Xfuzzy.
 
-Por ejemplo, para ver aparcar al controlador elegido, carga `ap2/sim/wm_t7_rprop_sim.xfl` y, en `xfsim`, `ap2/sim/sim_wm_t7.cfg`. Para probar otra salida, cambia los valores iniciales y el nombre del registro antes de pulsar *Run*.
+Por ejemplo, para ver aparcar al controlador elegido, carga `ap2/sim/wm_t7_rprop_sim.xfl` y, en `xfsim`, `ap2/sim/sim_wm_t7.cfg`. Para ver el del apartado 6, carga `ap6/aparcar_maniobrar.xfl` y `ap6/sim/sim_maniobra.cfg`. Para probar otra salida, cambia los valores iniciales y el nombre del registro antes de pulsar *Run*.
 
 Al repetir los resultados:
 
@@ -92,7 +97,23 @@ Al repetir los resultados:
 
 ## Scripts
 
-Crean los datos del apartado 4 y analizan los registros de Xfuzzy. Necesitan Python 3 con `numpy` y `matplotlib`, y los cuadernos, también `pandas`.
+Crean los datos del apartado 4 y analizan los registros de Xfuzzy. Necesitan Python 3 y las librerías de `scripts/requirements.txt`:
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+Se ejecutan desde cualquier carpeta y sin argumentos, por ejemplo:
+
+```bash
+python3 scripts/graficas_ap5.py
+```
+
+La excepción es `evaluar_ap4.py`, que necesita el detector y los datos:
+
+```bash
+python3 scripts/evaluar_ap4.py ap4/a/a20_purga.xfl ap4/datos/prueba.trn
+```
 
 | Script | Qué hace |
 |---|---|
