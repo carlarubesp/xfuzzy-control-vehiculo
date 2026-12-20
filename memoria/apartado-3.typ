@@ -22,7 +22,7 @@ conductor:
 #figure(
   {
     let caja(c) = box(stroke: 0.6pt, radius: 2pt, inset: (x: 7pt, y: 6pt), c)
-    set text(size: 9.5pt)
+    set text(size: 11pt)
     grid(
       columns: 9,
       align: center + horizon,

@@ -67,7 +67,7 @@ falta 3,74 m.
 #set figure(placement: auto)
 #fig("figuras/ap4/ap4_angulo_laser.png", [(a) Distancia $h$ y ángulo $phi$ del láser, vistos
 desde arriba; en amarillo, la zona en la que hay que parar. (b) Giro máximo hacia el lado
-contrario; en claro, el coche a mitad del giro.], ancho: 68%) <fig-angulo>
+contrario; en claro, el coche a mitad del giro.], ancho: 64%) <fig-angulo>
 ]
 
 == ¿Cómo se crean los datos y por qué?
@@ -203,7 +203,7 @@ Con 0,1 m, el (b) supera al (a) en casi todo, acierta más y para menos veces si
 necesidad, porque su frontera se ajusta mejor a la real (@fig-fronteras).
 
 #fig("figuras/ap4/ap4_fronteras.png", [Frontera real y fronteras aprendidas por los dos
-diseños. Por debajo de cada curva, el detector manda parar.], ancho: 60%) <fig-fronteras>
+diseños. Por debajo de cada curva, el detector manda parar.], ancho: 56%) <fig-fronteras>
 
 Se selecciona el *diseño (b) con 0,1 m* por tres razones:
 - Es el que más acierta sin ningún falso negativo.

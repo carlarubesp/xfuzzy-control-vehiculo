@@ -23,7 +23,7 @@ velocidad, cada parte se puede comprobar por separado.
 #figure(
   {
     let caja(c) = box(stroke: 0.6pt, radius: 2pt, inset: (x: 7pt, y: 6pt), c)
-    set text(size: 9.5pt)
+    set text(size: 11pt)
     stack(
       spacing: 11pt,
       grid(

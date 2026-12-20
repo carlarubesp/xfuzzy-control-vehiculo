@@ -11,14 +11,14 @@
   body,
 ) = {
   set document(title: titulo, author: autora)
-  set text(lang: "es", font: "Libertinus Serif", size: 10pt)
-  set par(justify: true, leading: 0.62em, spacing: 1.05em)
+  set text(lang: "es", font: "Libertinus Serif", size: 11pt)
+  set par(justify: true, leading: 0.52em, spacing: 0.8em)
   set enum(spacing: 0.8em)
   set list(spacing: 0.8em)
 
   set page(
     paper: "a4",
-    margin: (x: 2.2cm, top: 2.4cm, bottom: 2.2cm),
+    margin: (x: 1.8cm, top: 1.9cm, bottom: 1.6cm),
     header: context {
       if counter(page).get().first() > 1 {
         set text(size: 9pt, fill: luma(110))
@@ -55,8 +55,8 @@
 
   // Figuras y tablas.
   set figure(gap: 0.6em)
-  show figure: set block(above: 1.4em, below: 1.4em)
-  show figure.caption: set text(size: 9.5pt)
+  show figure: set block(above: 0.9em, below: 0.9em)
+  show figure.caption: set text(size: 11pt)
   // Pie como en las revistas: "Figura 1." en negrita y después el texto.
   show figure.caption: it => {
     strong[#it.supplement #context it.counter.display(it.numbering).]
@@ -72,8 +72,11 @@
     inset: (x: 6pt, y: 4pt),
   )
   show table.cell.where(y: 0): set text(weight: "bold")
-  show table: set text(size: 9.5pt)
+  show table: set text(size: 11pt)
   show table: set par(justify: false)
+
+  // Notas al pie, con el mismo tamaño que el texto.
+  show footnote.entry: set text(size: 11pt)
 
   // Ecuaciones numeradas.
   set math.equation(numbering: "(1)")
@@ -141,7 +144,7 @@
 #let con-nota(tabla, nota) = {
   tabla
   v(0.5em, weak: true)
-  set text(size: 8.5pt)
+  set text(size: 11pt)
   set par(justify: false)
   align(center, block(width: 92%, nota))
 }
