@@ -137,7 +137,7 @@ def tabla_metricas():
                 filas.append({"controlador": ctrl, "posicion": pos,
                               "mse_final": float(err[-1]), **m})
     with open(SALIDA / "ap1_metricas.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(filas[0]))
+        w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
     print("  ", SALIDA / "ap1_metricas.csv")
