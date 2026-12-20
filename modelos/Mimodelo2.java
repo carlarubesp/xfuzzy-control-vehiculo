@@ -1,6 +1,6 @@
 // Modelo del apartado 6: coche con pedal, laser trasero y marcha adelante y atras.
 //
-// Parte de Mimodelo2 y anade el sentido de la marcha:
+// Parte de Mimodelo1 y anade el sentido de la marcha:
 //  - el controlador lo decide (+1 adelante, -1 atras) y el coche solo acelera en ese sentido;
 //    si aun se mueve en el contrario, primero tiene que frenar hasta 0;
 //  - el sentido actual se devuelve como estado, para que el controlador lo recuerde.
