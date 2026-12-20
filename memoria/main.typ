@@ -14,6 +14,7 @@
 #include "apartado-2.typ"
 #include "apartado-3.typ"
 #include "apartado-4.typ"
+#include "apartado-5.typ"
 
 // Anexos: no cuentan para el límite de 3 páginas. Se numeran con letras, según el
 // orden de aquí, y se citan con su etiqueta: @anexo-datos sale como "Anexo A".
