@@ -4,6 +4,8 @@ Trabajo académico de **Carla Rubio Espiñeira** para la asignatura *Aplicacione
 
 **[Leer la memoria (PDF)](memoria/main.pdf)**
 
+> **In English:** neuro-fuzzy controllers, designed with Xfuzzy 3.5, that park a simulated vehicle in reverse. They steer it to the target line, brake before an obstacle and, if it ends up badly placed, drive forward and try again. Controllers are chosen by how well they drive, not only by their training error. The report and the rest of this README are in Spanish.
+
 ## De qué trata
 
 Un vehículo tiene que aparcar marcha atrás: llegar a la línea x = 0 y quedarse recto. El trabajo diseña con Xfuzzy 3.5 los sistemas neuro-fuzzy que mueven el volante, a partir de ejemplos de conducción, y un detector que decide cuándo hay que parar porque hay un obstáculo demasiado cerca.
